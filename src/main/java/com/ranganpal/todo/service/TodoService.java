@@ -29,8 +29,9 @@ public class TodoService {
     }
 
     public Todo updateTodo(@NonNull Long id, TodoDTO dto) {
-        Todo todo = todoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Todo not found"));
+        Todo todo = todoRepository.findById(id).orElseThrow(
+            () -> new RuntimeException("Todo not found")
+        );
         
         todo.setTitle(dto.getTitle());
         todo.setDescription(dto.getDescription());
